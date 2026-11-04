@@ -14,6 +14,8 @@ export interface Prompt {
 export interface Session {
   id: string;
   number: number;
+  // תווית בראש הדף במקום "שיעור N" (למשל לוובינר שלפני הסדנה)
+  label?: string;
   title: string;
   subtitle: string;
   bunnyLibraryId: string;

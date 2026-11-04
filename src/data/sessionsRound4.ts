@@ -6,6 +6,20 @@ import session2 from "@/data/session-r4-2.json";
 // הסרטון מתחבר אוטומטית: מעלים לבאני וידאו בשם "r4-1" / "r4-2" (webhook → videoStore).
 export const SESSIONS_ROUND4: Session[] = [
   {
+    // הוובינר שלפני הסדנה — אותה הקלטה כמו בדף הציבורי /webinar-recording
+    id: "webinar",
+    number: 0,
+    label: "וובינר פתיחה",
+    title: "הוובינר",
+    subtitle: "חמישי 8.10 · קלוד קוד לחרדים",
+    bunnyLibraryId: "695009",
+    bunnyVideoId: "4f424fec-5e2c-4883-a06d-20734801cd5e",
+    summary: "",
+    transcript: "",
+    chapters: [],
+    prompts: [],
+  },
+  {
     id: "r4-1",
     number: 1,
     title: "מפגש א׳",

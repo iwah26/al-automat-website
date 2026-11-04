@@ -70,7 +70,7 @@ export function SessionPage({ session }: { session: Session }) {
     <div className="max-w-4xl mx-auto space-y-6">
       {/* כותרת */}
       <div className="text-right">
-        <p className="text-course-accent font-semibold text-sm mb-1">שיעור {session.number}</p>
+        <p className="text-course-accent font-semibold text-sm mb-1">{session.label ?? `שיעור ${session.number}`}</p>
         <h1 className="text-3xl font-black text-course-text">{session.subtitle || session.title}</h1>
       </div>
 
