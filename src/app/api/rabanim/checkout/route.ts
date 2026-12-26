@@ -15,7 +15,7 @@ const COHORT_CHECKOUT: Record<string, { description: string; successPath: (rid: 
     successPath: (rid, sig) => `/sadna/details?rid=${encodeURIComponent(rid)}&sig=${sig}`,
   },
   seminar1: {
-    description: "סדנת קלוד קוד לבנות סמינר — 6.1 + 13.1",
+    description: "סדנת קלוד קוד לבנות סמינר — 7.1 + 14.1",
     successPath: () => "/seminar/thanks",
   },
 };

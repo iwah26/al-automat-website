@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       email: amb.email,
       phone: String(amb.phone).replace(/^\+?972/, "0"),
       amount: isPriceTest ? 1 : price,
-      description: `${isPriceTest ? "בדיקה — " : ""}${SEMINAR_NAME} — 6.1 + 13.1${n > 0 ? ` (הנחת חברות ${Math.min(n, 10) * 10}%)` : ""}`,
+      description: `${isPriceTest ? "בדיקה — " : ""}${SEMINAR_NAME} — 7.1 + 14.1${n > 0 ? ` (הנחת חברות ${Math.min(n, 10) * 10}%)` : ""}`,
       method,
       origin: req.nextUrl.origin,
       failurePath: back,

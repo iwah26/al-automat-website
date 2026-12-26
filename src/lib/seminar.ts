@@ -3,9 +3,9 @@ import { getRabanimSupabase } from "@/lib/rabanimSupabase";
 // סדנת קלוד קוד לבנות סמינר — מחזור ה׳ (1.2027)
 export const SEMINAR_COHORT = "seminar1";
 export const SEMINAR_PRICE = 800;
-export const SEMINAR_DATES = "רביעי 6.1 + רביעי 13.1";
+export const SEMINAR_DATES = "חמישי 7.1 + חמישי 14.1";
 export const SEMINAR_HOURS = "10:00–13:00";
-export const SEMINAR_ZOOM = "https://us02web.zoom.us/j/81063418754";
+export const SEMINAR_ZOOM = "https://us02web.zoom.us/j/83079777787";
 export const SEMINAR_NAME = "סדנת קלוד קוד לבנות סמינר";
 
 // חברה מביאה חברה — רק לבנות הכיתה של שרה (בית ראש שערים).
