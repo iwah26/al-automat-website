@@ -8,6 +8,7 @@ export function getRound2PriceILS(): number {
 export function getPriceILS(cohort: string): number {
   if (cohort === "round2") return getRound2PriceILS();
   if (cohort === "round4") return 800; // מחזור ד׳ — חרדים עובדים (החלטת יצחק 8.10)
+  if (cohort === "seminar1") return 800; // מחזור ה׳ — בנות סמינר (יצחק 26.12)
   return 950;
 }
 
@@ -16,4 +17,5 @@ export const COHORT_FORM_PATH: Record<string, string> = {
   round1: "/sednah-rabanim/form",
   round2: "/sednah-rabanim-round2/form",
   round4: "/sadna/form",
+  seminar1: "/seminar/form",
 };

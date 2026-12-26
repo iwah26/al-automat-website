@@ -5,7 +5,20 @@ import { getPriceILS, COHORT_FORM_PATH } from "@/lib/rabanimPricing";
 import { createPaymentForm, priceTestCode, type PaymentMethod } from "@/lib/morning";
 
 // מחזורים שמשלמים דרך מורנינג (אשראי/ביט) במקום PayPal
-const MORNING_COHORTS = new Set(["round4"]);
+const MORNING_COHORTS = new Set(["round4", "seminar1"]);
+
+// שם המוצר בחשבונית ולאן חוזרים אחרי תשלום — לכל מחזור
+const COHORT_CHECKOUT: Record<string, { description: string; successPath: (rid: string, sig: string) => string }> = {
+  round4: {
+    description: "סדנת Claude Code לחרדים — 20.10 + 27.10",
+    // אחרי התשלום — לטופס השאלות המלא, עם הפרטים שכבר מולאו
+    successPath: (rid, sig) => `/sadna/details?rid=${encodeURIComponent(rid)}&sig=${sig}`,
+  },
+  seminar1: {
+    description: "סדנת קלוד קוד לבנות סמינר — 6.1 + 13.1",
+    successPath: () => "/seminar/thanks",
+  },
+};
 
 export async function POST(req: NextRequest) {
   try {
@@ -52,12 +65,11 @@ export async function POST(req: NextRequest) {
         email,
         phone: localPhone,
         amount: isPriceTest ? 1 : getPriceILS(cohort),
-        description: `${isPriceTest ? "בדיקה — " : ""}סדנת Claude Code לחרדים — 20.10 + 27.10`,
+        description: `${isPriceTest ? "בדיקה — " : ""}${COHORT_CHECKOUT[cohort].description}`,
         method,
         origin,
         failurePath: COHORT_FORM_PATH[cohort] ?? COHORT_FORM_PATH.round1,
-        // אחרי התשלום — לטופס השאלות המלא, עם הפרטים שכבר מולאו
-        successPath: (rid, sig) => `/sadna/details?rid=${encodeURIComponent(rid)}&sig=${sig}`,
+        successPath: COHORT_CHECKOUT[cohort].successPath,
       });
       return NextResponse.json({ url });
     }

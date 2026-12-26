@@ -9,7 +9,23 @@ const inputBase =
   "px-4 py-3 rounded-xl bg-brand-card border border-brand-accent/30 text-white placeholder-slate-400 focus:outline-none focus:border-brand-accent transition-colors text-right";
 const inputClass = "w-full " + inputBase;
 
-export function SadnaQuickForm({ referralCode, price, testCode }: { referralCode?: string; price: number; testCode?: string }) {
+export function SadnaQuickForm({
+  referralCode,
+  price,
+  testCode,
+  cohort = "round4",
+  subtitle = "הרשמה לסדנת Claude Code לחרדים · שלישי 20.10 + 27.10 · 16:00–19:00",
+  note = "ממלאים 4 פרטים ועוברים לתשלום. את שאר השאלות תמלא מיד אחרי התשלום.",
+  feminine = false,
+}: {
+  referralCode?: string;
+  price: number;
+  testCode?: string;
+  cohort?: string;
+  subtitle?: string;
+  note?: string;
+  feminine?: boolean;
+}) {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [dial, setDial] = useState("972");
@@ -26,7 +42,7 @@ export function SadnaQuickForm({ referralCode, price, testCode }: { referralCode
       try {
         localStorage.setItem("rabanim_firstName", firstName);
         localStorage.setItem("rabanim_lastName", lastName);
-        localStorage.setItem("rabanim_cohort", "round4");
+        localStorage.setItem("rabanim_cohort", cohort);
       } catch {
         // רק לנוחות בדף התודה
       }
@@ -39,7 +55,7 @@ export function SadnaQuickForm({ referralCode, price, testCode }: { referralCode
           email: email.trim(),
           phone: `${dial}${phone.replace(/\D/g, "").replace(/^0+/, "")}`,
           referralCode,
-          cohort: "round4",
+          cohort,
           paymentMethod,
           testCode,
         }),
@@ -66,11 +82,9 @@ export function SadnaQuickForm({ referralCode, price, testCode }: { referralCode
         )}
       </h1>
       <p className="text-slate-300 mt-2 mb-1 text-lg">
-        הרשמה לסדנת Claude Code לחרדים · שלישי 20.10 + 27.10 · 16:00–19:00
+        {subtitle}
       </p>
-      <p className="text-slate-400 mb-8">
-        ממלאים 4 פרטים ועוברים לתשלום. את שאר השאלות תמלא מיד אחרי התשלום.
-      </p>
+      <p className="text-slate-400 mb-8">{note}</p>
 
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
@@ -122,9 +136,9 @@ export function SadnaQuickForm({ referralCode, price, testCode }: { referralCode
       </div>
       {status === "loading" && <p className="text-slate-300 text-center mt-3">מעביר לתשלום...</p>}
       <p className="text-slate-500 text-sm mt-3">
-        התשלום מאובטח דרך מורנינג (חשבונית ירוקה), והחשבונית נשלחת אליך במייל.
+        התשלום מאובטח דרך מורנינג (חשבונית ירוקה), והחשבונית נשלחת {feminine ? "אלייך" : "אליך"} במייל.
       </p>
-      {status === "error" && <p className="text-red-400 text-center mt-4">משהו השתבש. נסה שוב.</p>}
+      {status === "error" && <p className="text-red-400 text-center mt-4">משהו השתבש. {feminine ? "נסי" : "נסה"} שוב.</p>}
     </div>
   );
 }
