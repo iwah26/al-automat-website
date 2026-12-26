@@ -16,7 +16,7 @@ export default function SeminarThanks() {
           </p>
           <div className="p-5 rounded-2xl bg-brand-card border border-brand-accent/20 text-white font-semibold space-y-1">
             <p>📅 {SEMINAR_DATES}</p>
-            <p>🕙 {SEMINAR_HOURS} · בזום</p>
+            <p>🕓 {SEMINAR_HOURS} · בזום</p>
           </div>
         </div>
       </main>

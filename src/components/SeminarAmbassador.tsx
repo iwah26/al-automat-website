@@ -72,7 +72,7 @@ export function AmbassadorSignup() {
 
 export function CopyLink({ link }: { link: string }) {
   const [copied, setCopied] = useState(false);
-  const shareText = `סדנת קלוד קוד לבנות סמינר — לבנות מערכות ואפליקציות בלי לדעת קוד.\nחמישי 7.1 + 14.1 · 10:00–13:00 · בזום\nלהרשמה: ${link}`;
+  const shareText = `סדנת קלוד קוד לבנות סמינר — לבנות מערכות ואפליקציות בלי לדעת קוד.\nחמישי 7.1 + 14.1 · 16:00–19:00 · בזום\nלהרשמה: ${link}`;
 
   async function copy() {
     try {

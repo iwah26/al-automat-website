@@ -5,7 +5,7 @@ import { SEMINAR_PRICE, SEMINAR_DATES, SEMINAR_HOURS, SEMINAR_COHORT } from "@/l
 
 export const metadata = {
   title: "הרשמה לסדנת קלוד קוד לבנות סמינר | על אוטומט",
-  description: "הרשמה לסדנה — חמישי 7.1 + 14.1, 10:00–13:00, בזום",
+  description: "הרשמה לסדנה — חמישי 7.1 + 14.1, 16:00–19:00, בזום",
 };
 
 export default async function SeminarFormPage({ searchParams }: { searchParams: Promise<{ c?: string; t?: string }> }) {

@@ -7,7 +7,7 @@ import { SEMINAR_PRICE, SEMINAR_DATES, SEMINAR_HOURS } from "@/lib/seminar";
 
 export const metadata = {
   title: "סדנת קלוד קוד לבנות סמינר — לבנות מערכות ואפליקציות בלי קוד | על אוטומט",
-  description: "סדנה מעשית לבנות סמינר: לבנות מערכות ואפליקציות בלי לדעת קוד. חמישי 7.1 + 14.1, 10:00–13:00, בזום.",
+  description: "סדנה מעשית לבנות סמינר: לבנות מערכות ואפליקציות בלי לדעת קוד. חמישי 7.1 + 14.1, 16:00–19:00, בזום.",
 };
 
 async function logClickIfPresent(code: string | undefined) {
@@ -65,7 +65,7 @@ export default async function SeminarPage({ searchParams }: { searchParams: Prom
 
             <div className="p-5 rounded-2xl bg-brand-card border border-brand-accent/20 space-y-1">
               <p className="font-semibold text-white">📅 {SEMINAR_DATES}</p>
-              <p className="font-semibold text-white">🕙 {SEMINAR_HOURS}</p>
+              <p className="font-semibold text-white">🕓 {SEMINAR_HOURS}</p>
               <p className="font-semibold text-white">💻 בזום</p>
             </div>
           </div>
