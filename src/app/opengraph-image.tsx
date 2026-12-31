@@ -1,14 +1,20 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "על אוטומט — אוטומציות, בוטים ו-AI לעסקים";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// next/og has no right-to-left support: put Hebrew in visual order, keep Latin words as they are
+const rtl = (text: string) =>
+  [...text]
+    .reverse()
+    .join("")
+    .replace(/[A-Za-z0-9]+(?: +[A-Za-z0-9]+)*/g, (run) => [...run].reverse().join(""));
+
 export default async function Image() {
-  const heebo = await fetch(
-    "https://fonts.gstatic.com/s/heebo/v26/NGSpv5_NC0k9P9H2zQFoqf8e4janYA.woff2"
-  ).then((res) => res.arrayBuffer());
+  const heebo = await readFile(join(process.cwd(), "src/assets/Heebo-Bold.ttf"));
 
   return new ImageResponse(
     (
@@ -35,7 +41,7 @@ export default async function Image() {
             lineHeight: 1.1,
           }}
         >
-          על אוטומט
+          {rtl("על אוטומט")}
         </div>
         <div
           style={{
@@ -44,11 +50,12 @@ export default async function Image() {
             marginTop: 20,
           }}
         >
-          אוטומציות, בוטים ו-AI לעסקים
+          {rtl("אוטומציות, בוטים ו-AI לעסקים")}
         </div>
         <div
           style={{
             display: "flex",
+            flexDirection: "row-reverse",
             gap: 14,
             marginTop: 52,
           }}
@@ -66,7 +73,7 @@ export default async function Image() {
                   fontSize: 22,
                 }}
               >
-                {tag}
+                {rtl(tag)}
               </div>
             )
           )}
