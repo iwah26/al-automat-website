@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRabanimSupabase } from "@/lib/rabanimSupabase";
+import { requireHomeworkSession } from "@/lib/homeworkAuth";
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireHomeworkSession();
+  if (denied) return denied;
+
   const { id } = await params;
   const body = await req.json();
   const { done } = body;

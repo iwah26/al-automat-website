@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRabanimSupabase } from "@/lib/rabanimSupabase";
+import { requireHomeworkSession } from "@/lib/homeworkAuth";
 
 export async function GET() {
+  const denied = await requireHomeworkSession();
+  if (denied) return denied;
+
   const supabase = getRabanimSupabase();
   const { data, error } = await supabase
     .from("coaching_homework_items")
@@ -13,6 +17,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireHomeworkSession();
+  if (denied) return denied;
+
   const body = await req.json();
   const { homework_id, text, parent_item_id } = body;
 

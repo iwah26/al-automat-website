@@ -29,6 +29,9 @@ export default function CoachingHomeworkPage() {
   const [homeworks, setHomeworks] = useState<Homework[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
+  const [locked, setLocked] = useState(false);
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newItemText, setNewItemText] = useState<Record<string, string>>({});
@@ -38,7 +41,13 @@ export default function CoachingHomeworkPage() {
   async function load() {
     setLoading(true);
     const res = await fetch("/api/coaching-homework/homeworks");
+    if (res.status === 401) {
+      setLocked(true);
+      setLoading(false);
+      return;
+    }
     const data = await res.json();
+    setLocked(false);
     setHomeworks(data.homeworks ?? []);
     setItems(data.items ?? []);
     setLoading(false);
@@ -47,6 +56,22 @@ export default function CoachingHomeworkPage() {
   useEffect(() => {
     load();
   }, []);
+
+  async function login(e: React.FormEvent) {
+    e.preventDefault();
+    setLoginError("");
+    const res = await fetch("/api/coaching-homework/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    }).catch(() => null);
+    if (res?.ok) {
+      setPassword("");
+      load();
+    } else {
+      setLoginError(res?.status === 401 ? "הסיסמה לא נכונה" : "משהו השתבש, אפשר לנסות שוב");
+    }
+  }
 
   const itemsByHomework = useMemo(() => {
     const map = new Map<string, Item[]>();
@@ -142,6 +167,41 @@ export default function CoachingHomeworkPage() {
   async function removeItem(item: Item) {
     setItems((prev) => prev.filter((it) => it.id !== item.id));
     await fetch(`/api/coaching-homework/items/${item.id}`, { method: "DELETE" });
+  }
+
+  if (locked) {
+    return (
+      <main className="min-h-screen bg-brand-bg py-10 px-4 flex items-center justify-center" dir="rtl">
+        <form onSubmit={login} className="w-full max-w-sm space-y-4">
+          <h1 className="text-2xl font-black text-white">שיעורי בית - אימון אישי</h1>
+          <label htmlFor="homework-password" className="block text-slate-300 text-sm">
+            סיסמה
+          </label>
+          <input
+            id="homework-password"
+            type="password"
+            autoComplete="current-password"
+            autoFocus
+            required
+            dir="ltr"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={inputClass}
+          />
+          {loginError && (
+            <p role="alert" className="text-red-400 text-sm">
+              {loginError}
+            </p>
+          )}
+          <button
+            type="submit"
+            className="w-full px-5 py-3 rounded-xl bg-gradient-to-l from-brand-accent-2 to-brand-accent text-white font-bold text-sm hover:opacity-90 transition-opacity"
+          >
+            כניסה
+          </button>
+        </form>
+      </main>
+    );
   }
 
   return (
